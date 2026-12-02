@@ -54,6 +54,11 @@ class TestReadmes(unittest.TestCase):
         self.assertIn("(README.fr.md)", READMES["en"].read_text(encoding="utf-8"))
         self.assertIn("(README.md)", READMES["fr"].read_text(encoding="utf-8"))
 
+    def test_french_punctuation_uses_non_breaking_spaces(self):
+        fr = READMES["fr"].read_text(encoding="utf-8")
+        prose = re.sub(r"`[^`]*`|\([^)]*\)", "", fr)
+        self.assertNotRegex(prose, r" [;:!?](\s|$)")
+
     def test_images_have_alt_text(self):
         for lang, path in READMES.items():
             for alt in re.findall(r"!\[([^\]]*)\]", path.read_text(encoding="utf-8")):
